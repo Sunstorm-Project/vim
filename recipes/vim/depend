@@ -1,0 +1,4 @@
+P SSTlsolc  POSIX compatibility library
+P SSTncurs  ncurses terminal library
+P SSTgtxt   GNU gettext (libintl for ngettext)
+P SSTliconv libiconv (transitive via SSTgtxt's DT_NEEDED libiconv.so)
