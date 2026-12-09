@@ -49,7 +49,7 @@ build_vim() {
         CPPFLAGS="${COMMON_CPPFLAGS}" \
         CFLAGS="${COMMON_CFLAGS}" \
         LDFLAGS="${COMMON_LDFLAGS}" \
-        LIBS="${COMMON_LIBS} -lncurses -lintl -lrt" \
+        LIBS="${COMMON_LIBS} -lncurses -lintl -lrt -lm -liconv" \
         > "${LOGS}/vim-configure.log" 2>&1 \
     || {
         log "  Configure FAILED. Last 50 lines:"
@@ -96,10 +96,10 @@ build_vim() {
     # Pass LIBS explicitly so it reaches the $(VIMTARGET) link rule.
     logged_make "${LOGS}/vim-make.log" -j"${NPROC}" \
         LINK_AS_NEEDED=yes \
-        LIBS="${COMMON_LIBS} -lncurses -lintl"
+        LIBS="${COMMON_LIBS} -lncurses -lintl -lrt -lm -liconv" || return 1
 
     log "  Installing vim to staging..."
-    logged_make "${LOGS}/vim-install.log" install DESTDIR="${dest}"
+    logged_make "${LOGS}/vim-install.log" install DESTDIR="${dest}" || return 1
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/vim"
 }
